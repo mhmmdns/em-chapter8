@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EM Bölüm 8 Stüdyosu — İletim Hatları &amp; Canlı Smith Tezgâhı</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <!-- Sol Navigasyon Kenar Çubuğu -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-row">
+          <span class="brand-badge">8. BÖLÜM • RF &amp; TEM STÜDYOSU</span>
+          <span class="brand-pulse" title="Canlı Simülasyon Motoru Aktif"></span>
+        </div>
+        <h1 class="brand-title">İletim Hatları</h1>
+        <p class="brand-sub">11 Konu • Canlı Smith VNA • 11 Çözümlü Örnek</p>
+      </div>
+
+      <div class="mode-tabs" role="tablist" aria-label="Çalışma Modları">
+        <button class="mode-tab active" data-tab="lessons" id="tab-lessons" role="tab" aria-selected="true">
+          <span class="tab-ico">📘</span>
+          <span class="tab-txt">Konular</span>
+          <span class="tab-count" id="badge-lessons">0/11</span>
+        </button>
+        <button class="mode-tab" data-tab="examples" id="tab-examples" role="tab" aria-selected="false">
+          <span class="tab-ico">✍️</span>
+          <span class="tab-txt">Örnekler</span>
+          <span class="tab-count" id="badge-examples">0/11</span>
+        </button>
+        <button class="mode-tab" data-tab="workbench" id="tab-workbench" role="tab" aria-selected="false">
+          <span class="tab-ico">🧭</span>
+          <span class="tab-txt">Smith VNA</span>
+          <span class="tab-count tab-count-live">Canlı</span>
+        </button>
+        <button class="mode-tab" data-tab="arena" id="tab-arena" role="tab" aria-selected="false">
+          <span class="tab-ico">🎮</span>
+          <span class="tab-txt">Meydan</span>
+          <span class="tab-count" id="badge-cards">0/24</span>
+        </button>
+        <button class="mode-tab" data-tab="formulas" id="tab-formulas" role="tab" aria-selected="false">
+          <span class="tab-ico">📐</span>
+          <span class="tab-txt">Formüller</span>
+          <span class="tab-count">8-1..117</span>
+        </button>
+      </div>
+
+      <div class="sidebar-search" id="sidebar-search-wrap">
+        <input type="search" id="nav-filter-input" class="nav-filter-input" placeholder="🔍 Konu veya örnek ara..." aria-label="Menüde ara" />
+      </div>
+
+      <nav class="nav-list" id="nav-list" aria-label="Bölüm içeriği"></nav>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-ghost btn-sm" id="btn-mistakes" type="button">
+          📓 Tekrar Defteri <span class="mistake-pill" id="mistake-count-pill">0</span>
+        </button>
+        <button class="btn btn-ghost btn-sm btn-danger-ghost" id="btn-reset-progress" type="button" title="Kaydedilen ilerlemeyi sıfırla">
+          Sıfırla
+        </button>
+      </div>
+    </aside>
+
+    <!-- Ana Çalışma Sütunu -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="btn-menu-toggle" type="button" aria-label="Menüyü aç/kapat">☰</button>
+          <div class="breadcrumb" id="breadcrumb">8. Bölüm • İletim Hatları</div>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-ghost btn-sm" id="btn-toggle-calc" type="button" title="Bilimsel ve Kompleks Fazör Hesaplayıcısı">
+            🧮 RF &amp; Kompleks Hesaplayıcı
+          </button>
+          <button class="btn btn-ghost btn-sm" id="btn-quick-formulas" type="button" title="Tüm Bölüm 8 formüllerine hızlı bakış">
+            📐 Hızlı Formül Kartı
+          </button>
+          <button class="btn btn-ghost btn-sm" id="btn-theme-toggle" type="button" title="Gece VNA / Aydınlık Kağıt teması değiştir">
+            ☀️ Aydınlık
+          </button>
+          <div class="progress-summary">
+            <span>Konu: <strong id="stat-lessons">0/11</strong></span>
+            <span class="prog-sep">•</span>
+            <span>Örnek: <strong id="stat-examples">0/11</strong></span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area" id="content-area"></main>
+    </div>
+  </div>
+
+  <!-- Yüzen Çift Modlu RF & Kompleks Mühendislik Hesaplayıcısı -->
+  <aside class="calc-drawer hidden" id="calc-drawer" aria-label="RF ve Kompleks Hesap Makinesi">
+    <div class="calc-header">
+      <span>🧮 RF &amp; Kompleks Mühendislik Hesaplayıcısı</span>
+      <button class="btn btn-ghost btn-sm" id="btn-close-calc" type="button">✕</button>
+    </div>
+    <div class="calc-mode-switch">
+      <button type="button" class="calc-tab active" data-cmode="sci">Bilimsel İfade</button>
+      <button type="button" class="calc-tab" data-cmode="complex">Kompleks (a+jb ↔ r∠θ°)</button>
+    </div>
+
+    <!-- Sekme 1: Bilimsel İfade -->
+    <div class="calc-body" id="calc-pane-sci">
+      <div class="calc-chips" id="calc-chips">
+        <button type="button" data-ins="pi">π</button>
+        <button type="button" data-ins="c" title="3×10⁸ m/s">c</button>
+        <button type="button" data-ins="mu0" title="4π×10⁻⁷ H/m">μ₀</button>
+        <button type="button" data-ins="eps0" title="10⁻⁹/(36π) F/m">ε₀</button>
+        <button type="button" data-ins="eta0" title="120π Ω">η₀</button>
+        <button type="button" data-ins="sqrt(">√(</button>
+        <button type="button" data-ins="ln(">ln(</button>
+        <button type="button" data-ins="acosh(">acosh(</button>
+        <button type="button" data-ins="atanh(">atanh(</button>
+        <button type="button" data-ins="tand(">tan°(</button>
+        <button type="button" data-ins="atand(">atan°(</button>
+        <button type="button" data-ins="tan(">tan(</button>
+      </div>
+      <input type="text" id="calc-input" class="calc-input" placeholder="ör. sqrt(54.6*103) veya 0.4e-3*377/(50*sqrt(2.25))" autocomplete="off" />
+      <div class="calc-result-row">
+        <div class="calc-result" id="calc-result">= —</div>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-calc-paste" title="Son tıklanan cevap kutusuna aktar">Kutuya Yaz</button>
+      </div>
+      <div class="calc-help">Derece: <code>sind, cosd, tand, atand</code> • Radyan: <code>sin, cos, tan, atan</code> • Hiperbolik: <code>tanh, acosh, atanh</code></div>
+      <div class="calc-history" id="calc-history"></div>
+    </div>
+
+    <!-- Sekme 2: Kompleks & Fazör Dönüştürücü -->
+    <div class="calc-body hidden" id="calc-pane-complex">
+      <div class="cx-grid">
+        <label>Reel (a / R_L)
+          <input type="number" step="any" id="cx-re" class="calc-input" value="25" />
+        </label>
+        <label>Sanal (b / X_L)
+          <input type="number" step="any" id="cx-im" class="calc-input" value="25" />
+        </label>
+        <label>Öz Direnç R₀ (Ω)
+          <input type="number" step="any" id="cx-r0" class="calc-input" value="50" />
+        </label>
+      </div>
+      <div class="cx-output" id="cx-output"></div>
+    </div>
+  </aside>
+
+  <!-- Tekrar / Hata Defteri Modalı -->
+  <div class="modal-backdrop hidden" id="mistakes-modal" role="dialog" aria-modal="true" aria-labelledby="mistakes-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="mistakes-modal-title">📓 Tekrar &amp; İpucu Defteri</h2>
+        <button class="btn btn-ghost btn-sm" id="btn-close-mistakes" type="button">Kapat ✕</button>
+      </div>
+      <div class="modal-body" id="mistakes-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Hızlı Formül Kartı Modalı -->
+  <div class="modal-backdrop hidden" id="formulas-modal" role="dialog" aria-modal="true" aria-labelledby="formulas-modal-title">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <h2 id="formulas-modal-title">📐 Bölüm 8 Hızlı Formül Başvuru Kartı</h2>
+        <button class="btn btn-ghost btn-sm" id="btn-close-formulas" type="button">Kapat ✕</button>
+      </div>
+      <div class="modal-body" id="formulas-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- KaTeX CDN (file:// uyumlu klasik script etiketleri) -->
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Uygulama Modülleri (Bağımlılık Sırasıyla) -->
+  <script src="engine/math_engine.js"></script>
+  <script src="engine/smith_engine.js"></script>
+  <script src="engine/wave_3d_sims.js"></script>
+  <script src="data/lessons.js"></script>
+  <script src="data/examples.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
